@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="membership_title">انتساب للجمعية - جمعية جسور</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- ═══ SECURITY: Content Security Policy ═══ -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/;
+                   frame-src https://www.google.com/recaptcha/;
+                   style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+                   font-src https://cdnjs.cloudflare.com;
+                   img-src 'self' data:;">
+
+    <style>
+        /* ── Error / success message styles ── */
+        .form-alert {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            display: none;
+        }
+        .form-alert.error {
+            background: #fff0f0;
+            border: 1px solid #f5c6c6;
+            color: #c0392b;
+        }
+        .form-alert.success {
+            background: #f0fff4;
+            border: 1px solid #b2dfdb;
+            color: #1a6b3c;
+        }
+        .form-alert ul {
+            margin: 8px 0 0 0;
+            padding-right: 20px;
+        }
+        .form-alert li { margin-bottom: 4px; }
+
+        .field-error {
+            color: #c0392b;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        input.invalid, textarea.invalid, select.invalid {
+            border-color: #e74c3c !important;
+            background: #fff9f9;
+        }
+
+        /* Loading spinner on submit button */
+        .btn-loading {
+            opacity: 0.75;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+        .btn-loading::after {
+            content: ' ⏳';
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo-title">
+            <img src="images/logo1.JPG" alt="لوجو الجمعية">
+            <h1 data-translate="site_title">جمعية جسور</h1>
+        </div>
+        <nav>
+            <a href="index.html" data-translate="home">الرئيسية</a>
+            <a href="about.html" data-translate="about">من نحن</a>
+            <a href="school.html" data-translate="school">المدرسة العربية</a>
+            <a href="membership.html" data-translate="membership">انتساب للجمعية</a>
+            <a href="contact.html" data-translate="contact">اتصل بنا</a>
+        </nav>
+        <div class="language-switcher">
+            <button onclick="languageManager.changeLanguage('ar')">العربية</button>
+            <button onclick="languageManager.changeLanguage('en')">English</button>
+            <button onclick="languageManager.changeLanguage('de')">Deutsch</button>
+        </div>
+    </header>
+
+    <!-- محتوى صفحة الانتساب -->
+    <div class="container">
+        <div class="page-header">
+            <h1 data-translate="membership_title">انضم إلى جمعية جسور</h1>
+            <p data-translate="membership_subtitle">كن جزءاً من عائلتنا وساهم في بناء جسور التواصل الثقافي</p>
+        </div>
+
+        <!-- خيارات الانتساب -->
+        <div class="membership-options">
+            <div class="option-card">
+                <div class="option-icon"><i class="fas fa-file-pdf"></i></div>
+                <h3 data-translate="option1_title">نموذج PDF تقليدي</h3>
+                <p data-translate="option1_desc">حمّل النموذج، املأه يدوياً، وأرسله بالبريد</p>
+                <a href="downloads/anmeldung.pdf" download class="btn btn-outline">
+                    <i class="fas fa-download"></i>
+                    <span data-translate="download_form">تحميل النموذج</span>
+                </a>
+                <div class="download-instructions">
+                    <h4 data-translate="mailing_instructions">طريقة الإرسال:</h4>
+                    <ol>
+                        <li data-translate="step1">حمّل النموذج واطبعه</li>
+                        <li data-translate="step2">املأه يدوياً ووقعه</li>
+                        <li data-translate="step3">أرسله بالبريد إلى:</li>
+                        <li class="mail-address">
+                            Jusoor Kultur- und Sprachzentrum e.V.<br>
+                            Schandauer Straße 64<br>
+                            01277 Dresden, Germany
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="option-card active">
+                <div class="option-icon"><i class="fas fa-mouse-pointer"></i></div>
+                <h3 data-translate="option2_title">نموذج إلكتروني</h3>
+                <p data-translate="option2_desc">املأ النموذج مباشرة عبر الموقع</p>
+                <a href="#online-form" class="btn btn-primary">
+                    <i class="fas fa-edit"></i>
+                    <span data-translate="start_application">بدء التعبئة</span>
+                </a>
+                <div class="feature-list">
+                    <p><i class="fas fa-check"></i> <span data-translate="feature1">إرسال فوري</span></p>
+                    <p><i class="fas fa-check"></i> <span data-translate="feature2">توقيع إلكتروني</span></p>
+                    <p><i class="fas fa-check"></i> <span data-translate="feature3">تأكيد بالبريد الإلكتروني</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- النموذج الإلكتروني -->
+        <div id="online-form" class="membership-form-section">
+            <div class="form-container">
+                <h2 data-translate="online_form_title">نموذج الانتساب الإلكتروني</h2>
+                <p class="form-description" data-translate="form_description">املأ جميع الحقول أدناه لإكمال طلب الانتساب</p>
+
+                <!-- Alert box for errors / success -->
+                <div id="formAlert" class="form-alert" role="alert" aria-live="polite"></div>
+
+                <form id="membershipForm" action="php/send-membership.php" method="post" enctype="multipart/form-data" novalidate>
+
+                    <!-- ══ CURRENT LANGUAGE: sent to PHP for multilingual errors ══ -->
+                    <input type="hidden" name="form_lang" id="formLang" value="de">
+
+                    <!-- ══ HONEYPOT: invisible to humans, bots fill it ══ -->
+                    <div style="display:none" aria-hidden="true">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <!-- ══ CSRF TOKEN ══ -->
+                    <!-- Generated once per page load, validated server-side -->
+                    <input type="hidden" name="csrf_token" id="csrfToken" value="">
+
+                    <!-- ══ reCAPTCHA token (filled by JS before submit) ══ -->
+                    <input type="hidden" name="recaptcha_token" id="recaptchaToken" value="">
+
+                    <!-- ── البيانات الشخصية ── -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> <span data-translate="personal_data">البيانات الشخصية</span></h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="full_name" data-translate="full_name">الاسم الكامل *</label>
+                                <input type="text"
+                                       id="full_name"
+                                       name="full_name"
+                                       required
+                                       minlength="5"
+                                       maxlength="80"
+                                       autocomplete="name"
+                                       data-translate-placeholder="enter_full_name">
+                                <span class="field-error" id="err_full_name"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="birth_date" data-translate="birth_date">تاريخ الميلاد *</label>
+                                <input type="date"
+                                       id="birth_date"
+                                       name="birth_date"
+                                       required
+                                       autocomplete="bday">
+                                <span class="field-error" id="err_birth_date"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="address" data-translate="address">العنوان الكامل *</label>
+                                <textarea id="address"
+                                          name="address"
+                                          rows="3"
+                                          required
+                                          minlength="10"
+                                          maxlength="300"
+                                          autocomplete="street-address"
+                                          data-translate-placeholder="enter_address"></textarea>
+                                <span class="field-error" id="err_address"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" data-translate="email">البريد الإلكتروني *</label>
+                                <input type="email"
+                                       id="email"
+                                       name="email"
+                                       required
+                                       maxlength="254"
+                                       autocomplete="email"
+                                       data-translate-placeholder="enter_email">
+                                <span class="field-error" id="err_email"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" data-translate="phone">رقم الهاتف *</label>
+                                <input type="tel"
+                                       id="phone"
+                                       name="phone"
+                                       required
+                                       minlength="7"
+                                       maxlength="20"
+                                       autocomplete="tel"
+                                       data-translate-placeholder="enter_phone">
+                                <span class="field-error" id="err_phone"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── بيانات SEPA ── -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-university"></i> <span data-translate="bank_data">بيانات السحب البنكي (SEPA)</span></h3>
+
+                        <div class="form-notice">
+                            <i class="fas fa-info-circle"></i>
+                            <span data-translate="sepa_notice">بيانات السحب البنكي تستخدم لخصم رسوم العضوية فقط</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="account_holder" data-translate="account_holder">صاحب الحساب *</label>
+                                <input type="text"
+                                       id="account_holder"
+                                       name="account_holder"
+                                       required
+                                       maxlength="80"
+                                       autocomplete="cc-name"
+                                       data-translate-placeholder="enter_account_holder">
+                                <span class="field-error" id="err_account_holder"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="iban" data-translate="iban">IBAN *</label>
+                                <input type="text"
+                                       id="iban"
+                                       name="iban"
+                                       required
+                                       maxlength="34"
+                                       placeholder="DE00 0000 0000 0000 0000 00"
+                                       autocomplete="off"
+                                       style="text-transform: uppercase; direction: ltr; text-align: left;">
+                                <span class="field-error" id="err_iban"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bic" data-translate="bic">BIC <small>(اختياري)</small></label>
+                                <input type="text"
+                                       id="bic"
+                                       name="bic"
+                                       maxlength="11"
+                                       placeholder="اختياري"
+                                       autocomplete="off"
+                                       style="text-transform: uppercase; direction: ltr; text-align: left;">
+                                <span class="field-error" id="err_bic"></span>
+                            </div>
+                            <div class="form-group">
+                                <label data-translate="payment_frequency">طريقة الدفع *</label>
+                                <div class="payment-options-inline">
+                                    <label class="radio-option">
+                                        <input type="radio" name="payment_frequency" value="monthly" checked>
+                                        <span class="radio-checkmark"></span>
+                                        <span data-translate="monthly">شهري (15 يورو)</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="payment_frequency" value="yearly">
+                                        <span class="radio-checkmark"></span>
+                                        <span data-translate="yearly">سنوي (180 يورو)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── الموافقات ── -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-check-circle"></i> <span data-translate="agreements">الموافقات</span></h3>
+
+                        <div class="agreements-container">
+                            <div class="agreement-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="accept_statute" id="accept_statute" required>
+                                    <span class="checkmark"></span>
+                                    <span data-translate="accept_statute">أقر بأني قد اطلعت على النظام الأساسي واللوائح الداخلية للجمعية وأوافق عليها</span>
+                                </label>
+                            </div>
+                            <div class="agreement-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="accept_sepa" id="accept_sepa" required>
+                                    <span class="checkmark"></span>
+                                    <span data-translate="accept_sepa">أفوض جمعية جسور بسداد رسوم العضوية عن طريق السحب البنكي (SEPA)</span>
+                                </label>
+                            </div>
+                            <div class="agreement-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="accept_privacy" id="accept_privacy" required>
+                                    <span class="checkmark"></span>
+                                    <span data-translate="accept_privacy">أوافق على <a href="privacy-policy.html" target="_blank">سياسة الخصوصية وشروط الاستخدام</a></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── التوقيع ── -->
+                    <div class="form-section signature-section">
+                        <h3><i class="fas fa-signature"></i> <span data-translate="signature">التوقيع</span></h3>
+                        <p class="section-description" data-translate="signature_instruction">قم بالتوقيع في المربع أدناه باستخدام الفأرة أو اللمس</p>
+
+                        <div class="signature-container">
+                            <div class="signature-instructions">
+                                <i class="fas fa-mouse"></i>
+                                <span data-translate="signature_help">اسحب مؤشر الفأرة في المربع أدناه لإنشاء توقيعك</span>
+                            </div>
+                            <canvas id="signaturePad" width="500" height="200"></canvas>
+                            <div class="signature-actions">
+                                <button type="button" id="clearSignature" class="btn-clear" data-translate="clear_signature">
+                                    <i class="fas fa-eraser"></i> مسح التوقيع
+                                </button>
+                                <div class="signature-preview" id="signaturePreview">
+                                    <span data-translate="no_signature">لم يتم التوقيع بعد</span>
+                                </div>
+                            </div>
+                            <input type="hidden" name="signature_data" id="signatureData">
+                        </div>
+                    </div>
+
+                    <!-- ── زر الإرسال ── -->
+                    <div class="form-submit">
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-large">
+                            <i class="fas fa-paper-plane"></i>
+                            <span data-translate="send_application">إرسال طلب الانتساب</span>
+                        </button>
+                        <p class="submit-note" data-translate="submit_note">سيتم إرسال تأكيد إلى بريدك الإلكتروني فور تقديم الطلب</p>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- معلومات الاتصال -->
+        <div class="contact-info-card">
+            <h3 data-translate="need_help">بحاجة إلى مساعدة؟</h3>
+            <p data-translate="contact_help">لا تتردد في التواصل معنا لأي استفسار</p>
+            <div class="contact-methods">
+                <a href="mailto:info@jusoor.de" class="contact-link">
+                    <i class="fas fa-envelope"></i> info@jusoor.de
+                </a>
+                <a href="tel:+491793562074" class="contact-link">
+                    <i class="fas fa-phone"></i> +49 179 3562074
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-translate="footer_about">عن الجمعية</h3>
+                <p data-translate="footer_about_text">جمعية جسور هي مؤسسة عربية إسلامية مستقلة تأسست في ألمانيا بهدف خدمة أبناء الجالية العربية والمسلمة.</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-translate="quick_links">روابط سريعة</h3>
+                <a href="index.html" data-translate="home">الرئيسية</a>
+                <a href="about.html" data-translate="about">من نحن</a>
+                <a href="school.html" data-translate="school">المدرسة العربية</a>
+                <a href="membership.html" data-translate="membership">انتساب للجمعية</a>
+                <a href="privacy-policy.html" data-translate="privacy_policy">سياسة الخصوصية</a>
+                <a href="contact.html" data-translate="contact">اتصل بنا</a>
+            </div>
+            <div class="footer-section">
+                <h3 data-translate="contact_info_footer">معلومات التواصل</h3>
+                <p><span data-translate="address">العنوان</span>: <span data-translate="address_value">Schandauer Straße 64, 01277 Dresden</span></p>
+                <p><span data-translate="phone">الهاتف</span>: +49 179 3562074</p>
+                <p><span data-translate="email">البريد الإلكتروني</span>: info@jusour.de</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/profile.php?id=100085662848805" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                    <a href="https://instagram.com/arabische_schule_dresden/?hl=en" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p data-translate="copyright">جميع الحقوق محفوظة</p> &copy; <span data-translate="site_title">جمعية جسور</span>
+        </div>
+    </footer>
+
+    <script src="js/language-manager.js"></script>
+    <script src="js/signature-pad.js"></script>
+    <script src="js/membership-form.js"></script>
+    <!-- Google reCAPTCHA v3 — replace 6LfQmAktAAAAANjD8wzJYsMAIE4PI8tZiSji5loN with your actual key -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfQmAktAAAAANjD8wzJYsMAIE4PI8tZiSji5loN"></script>
+
+    <script>
+    // ═══════════════════════════════════════════════════════
+    //  CLIENT-SIDE VALIDATION & SECURE FORM SUBMISSION
+    // ═══════════════════════════════════════════════════════
+
+    // ── Generate a simple CSRF token (session-based tokens are better,
+    //    but this adds a timing/replay layer for static sites)
+    (function() {
+        const token = Math.random().toString(36).slice(2) + Date.now().toString(36);
+        document.getElementById('csrfToken').value = token;
+        sessionStorage.setItem('csrf_token', token);
+    })();
+
+    // ── Disposable email domains to block on the client side
+    const BLOCKED_DOMAINS = [
+        'mailnull.com','guerrillamail.com','tempmail.com','throwam.com',
+        'yopmail.com','sharklasers.com','dispostable.com','maildrop.cc',
+        'trashmail.com','fakeinbox.com','getairmail.com','mailinator.com',
+        'spamgourmet.com','spam4.me'
+    ];
+
+    // ── Validation rules per field
+    const validators = {
+        full_name(v) {
+            if (!v) return 'الاسم الكامل مطلوب.';
+            if (v.length < 5) return 'الاسم قصير جداً (5 أحرف على الأقل).';
+            if (v.length > 80) return 'الاسم طويل جداً.';
+            if (!v.includes(' ')) return 'يرجى إدخال الاسم واللقب.';
+            if (!/^[\u0600-\u06FFA-Za-z\s\-'\.]+$/.test(v)) return 'الاسم يجب أن يحتوي على حروف فقط.';
+            return null;
+        },
+        birth_date(v) {
+            if (!v) return 'تاريخ الميلاد مطلوب.';
+            const d = new Date(v);
+            const now = new Date();
+            const age = (now - d) / (365.25 * 24 * 3600 * 1000);
+            if (isNaN(d.getTime())) return 'تاريخ الميلاد غير صحيح.';
+            if (age < 18) return 'يجب أن يكون عمرك 18 سنة على الأقل.';
+            if (age > 100) return 'تاريخ الميلاد غير صحيح.';
+            return null;
+        },
+        address(v) {
+            if (!v) return 'العنوان مطلوب.';
+            if (v.length < 10) return 'يرجى إدخال العنوان الكامل.';
+            return null;
+        },
+        email(v) {
+            if (!v) return 'البريد الإلكتروني مطلوب.';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'صيغة البريد الإلكتروني غير صحيحة.';
+            const domain = v.split('@')[1].toLowerCase();
+            if (BLOCKED_DOMAINS.includes(domain)) return 'يرجى استخدام بريد إلكتروني حقيقي.';
+            return null;
+        },
+        phone(v) {
+            if (!v) return 'رقم الهاتف مطلوب.';
+            if (!/^[\+\d\s\-\(\)]{7,20}$/.test(v)) return 'رقم الهاتف غير صحيح.';
+            return null;
+        },
+        account_holder(v) {
+            if (!v) return 'اسم صاحب الحساب مطلوب.';
+            if (!/^[\u0600-\u06FFA-Za-z\s\-'\.]{3,80}$/.test(v)) return 'الاسم يجب أن يحتوي على حروف فقط.';
+            return null;
+        },
+        iban(v) {
+            const clean = v.replace(/\s/g, '').toUpperCase();
+            if (!clean) return 'رقم IBAN مطلوب.';
+            if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$/.test(clean)) return 'رقم IBAN غير صحيح. مثال: DE89370400440532013000';
+            if (clean.length < 15 || clean.length > 34) return 'طول رقم IBAN غير صحيح.';
+            return null;
+        },
+        bic(v) {
+            if (!v) return null; // optional
+            if (!/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/i.test(v)) return 'رمز BIC غير صحيح (8 أو 11 حرفاً).';
+            return null;
+        }
+    };
+
+    // ── Show/hide field-level error
+    function setFieldError(id, msg) {
+        const input = document.getElementById(id) || document.querySelector(`[name="${id}"]`);
+        const errEl = document.getElementById('err_' + id);
+        if (!errEl) return;
+        if (msg) {
+            errEl.textContent = msg;
+            errEl.style.display = 'block';
+            if (input) input.classList.add('invalid');
+        } else {
+            errEl.style.display = 'none';
+            if (input) input.classList.remove('invalid');
+        }
+    }
+
+    // ── Live validation on blur
+    Object.keys(validators).forEach(field => {
+        const el = document.getElementById(field) || document.querySelector(`[name="${field}"]`);
+        if (!el) return;
+        el.addEventListener('blur', () => {
+            const err = validators[field](el.value.trim());
+            setFieldError(field, err);
+        });
+    });
+
+    // ── Auto-format IBAN (group into 4s)
+    document.getElementById('iban').addEventListener('input', function() {
+        let v = this.value.replace(/\s/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        this.value = v.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    // ── Show global alert box
+    function showAlert(type, html) {
+        const box = document.getElementById('formAlert');
+        box.className = 'form-alert ' + type;
+        box.innerHTML = html;
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // ── Main form submit handler
+    document.getElementById('membershipForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const btn = document.getElementById('submitBtn');
+        let hasError = false;
+
+        // Validate all fields
+        Object.keys(validators).forEach(field => {
+            const el = document.getElementById(field) || document.querySelector(`[name="${field}"]`);
+            if (!el) return;
+            const err = validators[field](el.value.trim());
+            setFieldError(field, err);
+            if (err) hasError = true;
+        });
+
+        // Validate checkboxes
+        ['accept_statute','accept_sepa','accept_privacy'].forEach(id => {
+            if (!document.getElementById(id).checked) hasError = true;
+        });
+
+        if (hasError) {
+            showAlert('error', '<strong>يرجى تصحيح الأخطاء المذكورة أدناه قبل الإرسال.</strong>');
+            return;
+        }
+
+        // Set current language for PHP error messages
+        const formLangField = document.getElementById('formLang');
+        if (formLangField) {
+            formLangField.value = (languageManager && languageManager.currentLang) || 'de';
+        }
+
+        // Get reCAPTCHA v3 token
+        try {
+            const token = await new Promise((resolve, reject) => {
+                if (typeof grecaptcha === 'undefined') { resolve(''); return; }
+                grecaptcha.ready(function() {
+                    grecaptcha.execute('6LfQmAktAAAAANjD8wzJYsMAIE4PI8tZiSji5loN', { action: 'membership' })
+                        .then(resolve)
+                        .catch(reject);
+                });
+            });
+            document.getElementById('recaptchaToken').value = token;
+        } catch(err) {
+            console.warn('reCAPTCHA error:', err);
+        }
+
+        // Disable button to prevent double-submit
+        btn.classList.add('btn-loading');
+        btn.disabled = true;
+
+        // Submit via fetch for better UX
+        const formData = new FormData(this);
+        try {
+            const res = await fetch('php/send-membership.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            // Always parse JSON — our PHP now always returns JSON
+            let data = {};
+            try {
+                data = await res.json();
+            } catch(e) {
+                // Non-JSON response (e.g. PHP fatal error page)
+                showAlert('error', 'حدث خطأ في الخادم. يرجى التواصل معنا على info@jusoor.de');
+                return;
+            }
+
+            if (data.success) {
+                showAlert('success', '✅ ' + (data.message || 'Your application was sent successfully!'));
+                this.reset();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (data.errors && data.errors.length) {
+                const list = data.errors.map(e => `<li>${e}</li>`).join('');
+                showAlert('error', `<strong>يرجى تصحيح الأخطاء التالية:</strong><ul>${list}</ul>`);
+            } else {
+                showAlert('error', data.error || 'حدث خطأ غير متوقع. يرجى التواصل معنا على info@jusoor.de');
+            }
+        } catch (err) {
+            showAlert('error', 'تعذّر الاتصال بالخادم. يرجى التحقق من اتصالك بالإنترنت والمحاولة مجدداً.');
+        } finally {
+            btn.classList.remove('btn-loading');
+            btn.disabled = false;
+        }
+    });
+    </script>
+
+</body>
+</html>

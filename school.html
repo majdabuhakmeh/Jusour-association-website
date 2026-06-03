@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="school">المدرسة العربية - جمعية جسور</title>
+<link rel="stylesheet" href="https://jusour.de/css/style.css?v=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="logo-title">
+      <img src="images/logo.jpg" alt="لوجو الجمعية">
+      <h1 data-translate="site_title">جمعية جسور</h1>
+    </div>
+    <nav>
+      <a href="index.html" data-translate="home">الرئيسية</a>
+      <a href="about.html" data-translate="about">من نحن</a>
+      <a href="school.html" class="active" data-translate="school">المدرسة العربية</a>
+        <a href="membership.html" data-translate="membership">انتساب للجمعية</a>
+
+      <a href="contact.html" data-translate="contact">اتصل بنا</a>
+    </nav>
+
+    <!-- زر اختيار اللغة -->
+    <div class="language-switcher">
+      <button onclick="languageManager.changeLanguage('ar')">العربية</button>
+      <button onclick="languageManager.changeLanguage('en')">English</button>
+      <button onclick="languageManager.changeLanguage('de')">Deutsch</button>
+    </div>
+  </header>
+
+  <!-- محتوى الصفحة -->
+  <div class="container">
+    <div class="page-header">
+      <h1 data-translate="school_title">المدرسة العربية</h1>
+      <p data-translate="school_text">نقدم تعليمًا متميزًا للغة العربية والتربية الإسلامية لأبناء الجالية العربية في ألمانيا</p>
+    </div>
+
+    <!-- معرض صور الطلاب -->
+    <div class="gallery-section">
+      <h2 data-translate="gallery_title">معرض صور الطلاب</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="images/WhatsApp Image 2025-11-23 at 4.24.21 PM (6).jpeg" alt="نشاط تعليمي">
+          <p data-translate="gallery1_desc">نشاط تعليمي في الفصل</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/WhatsApp Image 2025-11-23 at 4.24.21 PM (3).jpeg" alt="طلاب يدرسون">
+          <p data-translate="gallery2_desc">طلابنا في حصة اللغة العربية</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/WhatsApp Image 2025-11-23 at 4.24.19 PM.jpeg" alt="فعالية ثقافية">
+          <p data-translate="gallery3_desc">فعالية ثقافية في المدرسة</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- الصفوف والمناهج -->
+    <div class="classes-section">
+      <h2 data-translate="classes_title">الصفوف والمناهج</h2>
+      <div class="classes">
+        <div class="class-card">
+          <h3 data-translate="class1_title">مرحلة الحضانة</h3>
+          <p data-translate="class1_age">من 4 إلى 6 سنوات</p>
+          <ul>
+            <li data-translate="class1_item1">تعلم الحروف العربية</li>
+            <li data-translate="class1_item2">أناشيد وأغاني تعليمية</li>
+            <li data-translate="class1_item3">أساسيات الدين الإسلامي</li>
+            <li data-translate="class1_item4">أنشطة ترفيهية وتعليمية</li>
+          </ul>
+        </div>
+
+        <div class="class-card">
+          <h3 data-translate="class2_title">المرحلة الابتدائية</h3>
+          <p data-translate="class2_age">من 7 إلى 12 سنوات</p>
+          <ul>
+            <li data-translate="class2_item1">قراءة وكتابة العربية</li>
+            <li data-translate="class2_item2">قواعد اللغة العربية</li>
+            <li data-translate="class2_item3">التربية الإسلامية</li>
+            <li data-translate="class2_item4">تاريخ العرب والإسلام</li>
+          </ul>
+        </div>
+
+        <div class="class-card">
+          <h3 data-translate="class3_title">المرحلة المتوسطة</h3>
+          <p data-translate="class3_age">من 13 إلى 16 سنة</p>
+          <ul>
+            <li data-translate="class3_item1">أدب ونصوص عربية</li>
+            <li data-translate="class3_item2">نحو وصرف متقدم</li>
+            <li data-translate="class3_item3">ثقافة إسلامية</li>
+            <li data-translate="class3_item4">حفظ القرآن الكريم</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- نموذج الانتساب -->
+    <div class="registration-section">
+      <h2 data-translate="registration_title">نموذج الانتساب للمدرسة</h2>
+      <form id="registrationForm" action="https://formsubmit.co/majd.abuhakmeh@gmail.com" method="POST">
+        <input type="hidden" name="_subject" data-translate="registration_title" value="تسجيل جديد في المدرسة العربية">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://jusour.de/thank-you.html">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_language" id="formLanguageSchool" value="ar">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentName" data-translate="student_name">اسم الطالب الكامل</label>
+            <input type="text" id="studentName" name="studentName" required data-translate-placeholder="student_name">
+          </div>
+
+          <div class="form-group">
+            <label for="studentAge" data-translate="student_age">عمر الطالب</label>
+            <input type="number" id="studentAge" name="studentAge" min="4" max="16" required data-translate-placeholder="student_age">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="parentName" data-translate="parent_name">اسم ولي الأمر</label>
+            <input type="text" id="parentName" name="parentName" required data-translate-placeholder="parent_name">
+          </div>
+
+          <div class="form-group">
+            <label for="parentPhone" data-translate="parent_phone">هاتف ولي الأمر</label>
+            <input type="tel" id="parentPhone" name="parentPhone" required data-translate-placeholder="parent_phone">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="parentEmail" data-translate="parent_email">البريد الإلكتروني</label>
+          <input type="email" id="parentEmail" name="parentEmail" required data-translate-placeholder="parent_email">
+        </div>
+
+        <div class="form-group">
+          <label for="studentClass" data-translate="student_class">الصف الدراسي المطلوب</label>
+          <select id="studentClass" name="studentClass" required>
+            <option value="" data-translate="select_class">اختر الصف</option>
+            <option value="preschool" data-translate="class_option1">مرحلة الحضانة</option>
+            <option value="elementary" data-translate="class_option2">المرحلة الابتدائية</option>
+            <option value="middle" data-translate="class_option3">المرحلة المتوسطة</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes" data-translate="notes">ملاحظات إضافية</label>
+          <textarea id="notes" name="notes" rows="3" data-translate-placeholder="notes"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" data-translate="register_button">تسجيل الطالب</button>
+      </form>
+    </div>
+
+
+    <div class="bank-section">
+      <h2 data-translate="bank_title">التحويلات البنكية ورسوم الاشتراك</h2>
+      <div class="bank-info">
+        <div class="bank-details">
+          <h3 data-translate="bank_info">معلومات الحساب البنكي</h3>
+          <div class="bank-item">
+            <i class="fas fa-university"></i>
+            <div>
+              <p data-translate="bank_name">اسم البنك: Ostsächsische Spk Dresden</p>
+              <p data-translate="bank_recipient">اسم المستفيد: Jusour Kultur und Sprachzentrum e.V.</p>
+              <p data-translate="bank_iban">رقم الحساب IBAN: DE68 8505 0300 0221 3126 25</p>
+              <p data-translate="bank_bic">BIC: OSDDDE81XXX</p>
+            </div>
+          </div>
+
+          
+        </div>
+
+       
+      </div>
+    </div>
+  </div>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 data-translate="footer_about">عن الجمعية</h3>
+        <p data-translate="footer_about_text">جمعية جسور هي مؤسسة عربية إسلامية مستقلة تأسست في ألمانيا بهدف خدمة أبناء الجالية العربية والمسلمة.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3 data-translate="quick_links">روابط سريعة</h3>
+        <a href="index.html" data-translate="home">الرئيسية</a>
+        <a href="about.html" data-translate="about">من نحن</a>
+        <a href="school.html" data-translate="school">المدرسة العربية</a>
+
+         <a href="privacy-policy.html" data-translate="privacy_policy">سياسة الخصوصية</a>
+        <a href="contact.html" data-translate="contact">اتصل بنا</a>
+      </div>
+      
+      <div class="footer-section">
+        <h3 data-translate="contact_info_footer">معلومات التواصل</h3>
+        <p><span data-translate="address">العنوان</span>: <span data-translate="address_value">Schandauer Straße 64, 01277 Dresden</span></p>
+        <p><span data-translate="phone">الهاتف</span>: <span data-translate="phone_value">+49 123 456 789</span></p>
+        <p><span data-translate="email">البريد الإلكتروني</span>: <span data-translate="email_value">info@jusour.de</span></p>
+        
+          <div class="social-icons">
+  <a href="https://www.facebook.com/profile.php?id=100085662848805" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-facebook"></i>
+  </a>
+  <a href="https://instagram.com/arabische_schule_dresden/?hl=en" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-instagram"></i>
+  </a>
+</div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p data-translate="copyright">جميع الحقوق محفوظة</p> &copy; <span data-translate="site_title">جمعية جسور</span> 
+    </div>
+  </footer>
+
+  <script src="js/language-manager.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

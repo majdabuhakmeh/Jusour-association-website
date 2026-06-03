@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="thank_you_title">شكراً لكم - جمعية جسور</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="logo-title">
+      <img src="images/logo.jpg" alt="لوجو الجمعية">
+      <h1 data-translate="site_title">جمعية جسور</h1>
+    </div>
+    <nav>
+      <a href="index.html" data-translate="home">الرئيسية</a>
+      <a href="about.html" data-translate="about">من نحن</a>
+      <a href="school.html" data-translate="school">المدرسة العربية</a>
+      <a href="contact.html" data-translate="contact">اتصل بنا</a>
+    </nav>
+
+    <!-- زر اختيار اللغة -->
+    <div class="language-switcher">
+      <button onclick="languageManager.changeLanguage('ar')">العربية</button>
+      <button onclick="languageManager.changeLanguage('en')">English</button>
+      <button onclick="languageManager.changeLanguage('de')">Deutsch</button>
+    </div>
+  </header>
+
+  <!-- محتوى الصفحة -->
+  <div class="container">
+    <div class="thank-you-message">
+      <i class="fas fa-check-circle"></i>
+      <h1 data-translate="thank_you_title">شكراً لكم!</h1>
+      <p data-translate="thank_you_text">تم استلام رسالتك بنجاح وسنتواصل معك في أقرب وقت ممكن.</p>
+      <a href="index.html" class="btn-primary" data-translate="back_home">العودة إلى الصفحة الرئيسية</a>
+    </div>
+  </div>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 data-translate="footer_about">عن الجمعية</h3>
+        <p data-translate="footer_about_text">جمعية جسور هي مؤسسة عربية إسلامية مستقلة تأسست في ألمانيا بهدف خدمة أبناء الجالية العربية والمسلمة.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3 data-translate="quick_links">روابط سريعة</h3>
+        <a href="index.html" data-translate="home">الرئيسية</a>
+        <a href="about.html" data-translate="about">من نحن</a>
+        <a href="school.html" data-translate="school">المدرسة العربية</a>
+          <a href="membership.html" data-translate="membership">انتساب للجمعية</a>
+
+        <a href="contact.html" data-translate="contact">اتصل بنا</a>
+      </div>
+      
+      <div class="footer-section">
+        <h3 data-translate="contact_info_footer">معلومات التواصل</h3>
+        <p><span data-translate="address">العنوان</span>: <span data-translate="address_value">Schandauer Straße 64, 01277 Dresden</span></p>
+        <p><span data-translate="phone">الهاتف</span>: <span data-translate="phone_value">+49 123 456 789</span></p>
+        <p><span data-translate="email">البريد الإلكتروني</span>: <span data-translate="email_value">info@jusoor.org</span></p>
+        
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p data-translate="copyright">جميع الحقوق محفوظة</p> &copy; <span data-translate="site_title">جمعية جسور</span> 2023
+    </div>
+  </footer>
+
+  <script src="js/language-manager.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

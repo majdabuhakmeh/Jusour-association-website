@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="contact">اتصل بنا - جمعية جسور</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* أنماط إضافية للتنبيهات */
+    .alert {
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .alert-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="logo-title">
+      <img src="images/logo1.JPG" alt="لوجو الجمعية">
+      <h1 data-translate="site_title">جمعية جسور</h1>
+    </div>
+    <nav>
+      <a href="index.html" data-translate="home">الرئيسية</a>
+      <a href="about.html" data-translate="about">من نحن</a>
+      <a href="school.html" data-translate="school">المدرسة العربية</a>
+        <a href="membership.html" data-translate="membership">انتساب للجمعية</a>
+
+      <a href="contact.html" class="active" data-translate="contact">اتصل بنا</a>
+    </nav>
+
+    <!-- زر اختيار اللغة -->
+    <div class="language-switcher">
+      <button onclick="languageManager.changeLanguage('ar')">العربية</button>
+      <button onclick="languageManager.changeLanguage('en')">English</button>
+      <button onclick="languageManager.changeLanguage('de')">Deutsch</button>
+    </div>
+  </header>
+
+  <!-- محتوى الصفحة -->
+  <div class="container">
+    <div class="page-header">
+      <h1 data-translate="contact_title">اتصل بنا</h1>
+      <p data-translate="contact_text">يسعدنا تواصلكم معنا، فريقنا جاهز للرد على استفساراتكم</p>
+    </div>
+
+    <div id="alertBox"></div>
+
+    <div class="contact-content">
+      <div class="contact-info">
+        <h2 data-translate="contact_info">معلومات التواصل</h2>
+        
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <h3 data-translate="address">العنوان</h3>
+            <p data-translate="address_value">Schandauer Straße 64, 01277 Dresden</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <h3 data-translate="phone">الهاتف</h3>
+            <p data-translate="phone_value">+49 155 663 272 96</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <h3 data-translate="email">البريد الإلكتروني</h3>
+            <p data-translate="email_value">info@jusour.de</p>
+          </div>
+        </div>
+
+
+        <div class="map">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2508.215895726906!2d13.80885697688722!3d51.04088997166784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4709cf5d6dfb5a2b%3A0x7b517abc7e2b52c3!2sSchandauer%20Str.%2064%2C%2001277%20Dresden%2C%20Germany!5e0!3m2!1sen!2sde!4v1700000000000!5m2!1sen!2sde" 
+            width="100%" 
+            height="300" 
+            style="border:0; border-radius: 8px;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h2 data-translate="send_message">أرسل رسالة</h2>
+        <!-- تم إزالة FormSubmit من سمة action -->
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name" data-translate="full_name">الاسم الكامل</label>
+            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
+          </div>
+
+          <div class="form-group">
+            <label for="email" data-translate="email_address">البريد الإلكتروني</label>
+            <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+          </div>
+
+          <div class="form-group">
+            <label for="phone" data-translate="phone_number">رقم الهاتف</label>
+            <input type="tel" id="phone" name="phone" placeholder="أدخل رقم هاتفك">
+          </div>
+
+          <div class="form-group">
+            <label for="subject" data-translate="subject">الموضوع</label>
+            <select id="subject" name="subject" required>
+              <option value="" data-translate="select_subject">اختر الموضوع</option>
+              <option value="استفسار" data-translate="subject_option1">استفسار عام</option>
+              <option value="مقترح" data-translate="subject_option2">مقترح</option>
+              <option value="شكوى" data-translate="subject_option3">شكوى</option>
+              <option value="تطوع" data-translate="subject_option4">التطوع</option>
+              <option value="دعم" data-translate="subject_option5">دعم الجمعية</option>
+              <option value="آخر" data-translate="subject_option6">موضوع آخر</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message" data-translate="message">الرسالة</label>
+            <textarea id="message" name="message" rows="5" required placeholder="اكتب رسالتك هنا"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" data-translate="send_button">إرسال الرسالة</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 data-translate="footer_about">عن الجمعية</h3>
+        <p data-translate="footer_about_text">جمعية جسور هي مؤسسة عربية إسلامية مستقلة تأسست في ألمانيا بهدف خدمة أبناء الجالية العربية والمسلمة.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3 data-translate="quick_links">روابط سريعة</h3>
+        <a href="index.html" data-translate="home">الرئيسية</a>
+        <a href="about.html" data-translate="about">من نحن</a>
+        <a href="school.html" data-translate="school">المدرسة العربية</a>
+        <a href="privacy-policy.html" data-translate="privacy_policy">سياسة الخصوصية</a>
+        <a href="contact.html" data-translate="contact">اتصل بنا</a>
+      </div>
+      
+      <div class="footer-section">
+        <h3 data-translate="contact_info_footer">معلومات التواصل</h3>
+        <p><span data-translate="address">العنوان</span>: <span data-translate="address_value">Schandauer Straße 64, 01277 Dresden</span></p>
+        <p><span data-translate="phone">الهاتف</span>: <span data-translate="phone_value">+49 123 456 789</span></p>
+        <p><span data-translate="email">البريد الإلكتروني</span>: <span data-translate="email_value">info@jusour.de</span></p>
+          <div class="social-icons">
+  <a href="https://www.facebook.com/profile.php?id=100085662848805" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-facebook"></i>
+  </a>
+  <a href="https://instagram.com/arabische_schule_dresden/?hl=en" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-instagram"></i>
+  </a>
+</div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p data-translate="copyright">جميع الحقوق محفوظة</p> &copy; <span data-translate="site_title">جمعية جسور</span> 
+    </div>
+  </footer>
+
+  <script src="js/language-manager.js"></script>
+  <script src="js/script.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const contactForm = document.getElementById('contactForm');
+      
+      if (contactForm) {
+        contactForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value
+          };
+          
+          const btn = document.querySelector('.btn-primary');
+          const originalText = btn.textContent;
+          
+          try {
+            // التحقق من صحة البيانات
+            if (!validateForm(formData)) {
+              showAlert('يرجى ملء جميع الحقول المطلوبة بشكل صحيح.', 'error');
+              return;
+            }
+            
+            // عرض رسالة الانتظار
+            btn.textContent = 'جاري الإرسال...';
+            btn.disabled = true;
+            
+            // إرسال البيانات إلى Formsubmit باستخدام fetch
+            const response = await sendFormData(formData);
+            
+            if (response.ok) {
+              // عرض رسالة النجاح
+              showAlert('تم إرسال رسالتك بنجاح! سنقوم بالرد عليك في أقرب وقت ممكن.', 'success');
+              
+              // إعادة تعيين النموذج
+              contactForm.reset();
+              
+              // إعادة التوجيه إلى صفحة الشكر بعد 2 ثانية
+              setTimeout(() => {
+                window.location.href = 'thank-you.html';
+              }, 2000);
+            } else {
+              throw new Error('فشل إرسال النموذج');
+            }
+            
+          } catch (error) {
+            showAlert('حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى.', 'error');
+          } finally {
+            btn.textContent = originalText;
+            btn.disabled = false;
+          }
+        });
+      }
+      
+      function validateForm(data) {
+        // التحقق من وجود جميع الحقول المطلوبة
+        if (!data.name || !data.email || !data.subject || !data.message) {
+          return false;
+        }
+        
+        // التحقق من صحة البريد الإلكتروني
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(data.email)) {
+          return false;
+        }
+        
+        return true;
+      }
+      
+      async function sendFormData(formData) {
+        // إنشاء FormData object لإرسال البيانات
+        const formDataToSend = new FormData();
+        formDataToSend.append('name', formData.name);
+        formDataToSend.append('email', formData.email);
+        formDataToSend.append('phone', formData.phone || '');
+        formDataToSend.append('subject', formData.subject);
+        formDataToSend.append('message', formData.message);
+        formDataToSend.append('_subject', 'رسالة جديدة من موقع جمعية جسور');
+        formDataToSend.append('_template', 'table');
+        formDataToSend.append('_captcha', 'false');
+        
+        // إرسال البيانات إلى Formsubmit
+        return await fetch('https://formsubmit.co/ajax/info@jusour.de', {
+          method: 'POST',
+          body: formDataToSend,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+      }
+      
+      function showAlert(message, type) {
+        // إنصراف عنصر التنبيه إذا لم يكن موجوداً
+        let alertBox = document.getElementById('alertBox');
+        if (!alertBox) {
+          alertBox = document.createElement('div');
+          alertBox.id = 'alertBox';
+          document.querySelector('.container').insertBefore(alertBox, document.querySelector('.contact-content'));
+        }
+        
+        alertBox.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        alertBox.style.display = 'block';
+        
+        // إخفاء التنبيه بعد 5 ثوان
+        setTimeout(() => {
+          alertBox.style.display = 'none';
+        }, 5000);
+      }
+    });
+  </script>
+</body>
+</html>
