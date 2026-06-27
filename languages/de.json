@@ -11,7 +11,7 @@
   "about_text2": "Wir streben danach, eine Brücke für die Kommunikation zwischen Kulturen zu schlagen, Werte des Zusammenlebens und gegenseitigen Respekts zu verbreiten und dabei die kulturelle und religiöse Identität unserer Kinder zu bewahren.",
   "goals_title": "Vereinsziele:",
   "goal1": "Soziale und beratende Unterstützung für arabische und muslimische Familien.",
-  "goal2": "Organisation von Bildungs kursen in arabischer Sprache und islamischer Religion für Kinder und Jugendliche.",
+  "goal2": "Organisation von Bildungskursen in arabischer Sprache und islamischer Religion für Kinder und Jugendliche.",
   "goal3": "Hilfe für Neuankömmlinge bei der Integration in das tägliche Leben in Deutschland.",
   "goal4": "Organisation kultureller Veranstaltungen zur Vorstellung der arabischen und islamischen Kultur in der deutschen Gesellschaft.",
   "goal5": "Förderung von Werten der Zusammenarbeit, Solidarität und Freiwilligenarbeit unter Gemeinschaftsmitgliedern.",
@@ -35,7 +35,7 @@
   "email": "E-Mail",
   "email_value": "info@jusour.de",
   "hours": "Öffnungszeiten",
-  "hours_value1": "Sonntag : 10:00 - 13:30 Uhr",
+  "hours_value1": "Sonntag: 10:00 - 13:30 Uhr",
   "hours_value2": "Freitag: Geschlossen",
   "send_message": "Nachricht senden",
   "full_name": "Vollständiger Name",
@@ -92,7 +92,7 @@
   "bank_title": "Banküberweisungen und Mitgliedsbeiträge",
   "bank_info": "Bankverbindung",
   "bank_name": "Bankname: Ostsächsische Spk Dresden",
-  "bank_recipient": "Empfänger:  Jusour Kultur und Sprachzentrum e.V",
+  "bank_recipient": "Empfänger: Jusour Kultur und Sprachzentrum e.V",
   "bank_iban": "IBAN: DE68 8505 0300 0221 3126 25",
   "bank_bic": "BIC: OSDDDE81XXX",
   "fees_title": "Monatliche Mitgliedsbeiträge",
@@ -128,6 +128,7 @@
   "agreements": "Zustimmungen",
   "accept_statute": "Ich bestätige, dass ich die Satzung und Hausordnung des Vereins gelesen habe und diese akzeptiere",
   "accept_sepa": "Ich ermächtige den Verein Jusour, den Mitgliedsbeitrag per SEPA-Lastschrift einzuziehen",
+  "accept_privacy": "Ich stimme zu",
   "payment_frequency": "Zahlungshäufigkeit:",
   "monthly": "Monatlich (15€)",
   "yearly": "Jährlich (180€)",
@@ -140,17 +141,32 @@
   "need_help": "Hilfe benötigt?",
   "contact_help": "Bei Fragen können Sie sich jederzeit an uns wenden.",
   "download_form": "Formular Herunterladen",
-  
+  "start_application": "Antrag starten",
+  "feature1": "Sofortige Einreichung",
+  "feature2": "Elektronische Unterschrift",
+  "feature3": "E-Mail-Bestätigung",
+  "sepa_notice": "Bankdaten werden nur für die Mitgliedsbeitragsabbuchung verwendet",
+  "enter_full_name": "Vollständigen Namen eingeben",
+  "enter_address": "Vollständige Adresse eingeben",
+  "enter_email": "E-Mail-Adresse eingeben",
+  "enter_phone": "Telefonnummer eingeben",
+  "enter_account_holder": "Name des Kontoinhabers",
+  "signature_instruction": "Unterschreiben Sie im Feld unten mit Maus oder Berührung",
+  "signature_help": "Ziehen Sie den Mauszeiger im Feld, um Ihre Unterschrift zu erstellen",
+  "no_signature": "Noch nicht unterschrieben",
+  "form_description": "Füllen Sie alle Felder aus, um den Mitgliedsantrag abzuschließen",
+  "submit_note": "Nach der Einreichung wird eine Bestätigung an Ihre E-Mail gesendet",
+
   "privacy_policy": "Datenschutzerklärung",
   "privacy_title": "Datenschutzerklärung und Nutzungsbedingungen",
   "privacy_last_updated": "Zuletzt aktualisiert: Dezember 2024",
-  
+
   "association_info": "Vereinsinformationen",
   "association_name": "Name: Jusour Kultur- und Sprachzentrum e.V.",
-  "association_address": "Adresse: Dresden, Deutschland",
+  "association_address": "Adresse: Schandauer Straße 64, 01277 Dresden",
   "founding_year": "Gründungsjahr:",
   "purpose": "Zweck:",
-  
+
   "privacy_policy_title": "Datenschutzerklärung",
   "data_collection": "Daten, die wir sammeln",
   "data_collection_desc": "Bei der Einreichung einer Mitgliedschaftsanfrage sammeln wir die folgenden Informationen:",
@@ -158,41 +174,41 @@
   "data_item2": "Kontaktinformationen (E-Mail, Telefonnummer)",
   "data_item3": "Bankdaten (IBAN, BIC) nur für den Zweck des Mitgliedsbeitragsabbuchs",
   "data_item4": "Elektronische Unterschrift",
-  
+
   "data_usage": "Wie wir Daten verwenden",
   "data_usage_desc": "Wir verwenden Ihre Daten ausschließlich für folgende Zwecke:",
   "usage_item1": "Bearbeitung von Mitgliedschaftsanträgen für den Verein",
   "usage_item2": "Verwaltung der Mitgliedschaft und Beitragszahlungen",
   "usage_item3": "Versand wichtiger Updates und Veranstaltungen",
   "usage_item4": "Einhaltung der rechtlichen Anforderungen in Deutschland",
-  
+
   "data_protection": "Datenschutz",
   "data_protection_desc": "Wir verpflichten uns, Ihre Daten gemäß den höchsten Standards zu schützen:",
   "protection_item1": "Sichere Speicherung auf Servern in Deutschland",
   "protection_item2": "Eingeschränkter Zugang zu sensiblen Informationen",
   "protection_item3": "Volle Einhaltung der DSGVO (Datenschutz-Grundverordnung der EU)",
   "protection_item4": "Verschlüsselung für sensible Daten",
-  
+
   "membership_terms": "Mitgliedschaftsbedingungen",
   "acceptance_conditions": "Annahmebedingungen",
   "condition1": "Mitglied muss 18 Jahre oder älter sein",
   "condition2": "Schriftlicher Mitgliedsantrag an den Vorstand einreichen",
   "condition3": "Zustimmung zur Satzung und Hausordnung",
   "condition4": "Annahme der Vorstandsentscheidung bezüglich des Antrags",
-  
+
   "membership_termination": "Beendigung der Mitgliedschaft",
   "termination_desc": "Die Mitgliedschaft endet in folgenden Fällen:",
   "termination1": "Schriftliche Kündigung mit 4-wöchiger Frist vor Quartalsende",
   "termination2": "Tod",
   "termination3": "Ausschluss durch Beschluss der Mitgliederversammlung",
   "termination4": "Löschung aus der Mitgliederliste wegen Nichtzahlung der Gebühren",
-  
+
   "fees_payments": "Gebühren und Zahlungen",
   "fee1": "Monatlicher Mitgliedsbeitrag: 15 Euro",
   "fee2": "Zahlung per SEPA-Lastschrift",
   "fee3": "Bei Zahlungsverzug werden 3 Mahnungen versendet",
   "fee4": "Nach 6 Monaten Nichtzahlung wird das Mitglied aus der Liste gelöscht",
-  
+
   "school_instructions": "Arabische Schule Anweisungen",
   "school_hours": "Schulzeiten und Verpflichtungen",
   "school_hours_desc": "Schulplan und Anwesenheitsanforderungen:",
@@ -200,58 +216,88 @@
   "school_item2": "Regelmäßige Anwesenheit und Pünktlichkeit sind erforderlich",
   "school_item3": "Elternverantwortung für Bringen und Abholen der Schüler",
   "school_item4": "Schule nicht verantwortlich für alleiniges Verlassen nach dem Unterricht",
-  
+
   "registration_fees": "Anmeldung und Gebühren",
   "registration_desc": "Anmelde- und Gebührenrichtlinien:",
   "registration_item1": "Schulanmeldung erfordert Vereinsmitgliedschaft",
   "registration_item2": "Gebühren sind unabhängig von der Anwesenheit fällig",
   "registration_item3": "Ausnahme nur bei Umzug in eine andere Stadt (mit Nachweis)",
   "registration_item4": "Anmeldung bedeutet volle Verpflichtung für das Schuljahr",
-  
+
   "commitments_responsibilities": "Verpflichtungen und Verantwortlichkeiten",
   "commitments_desc": "Durch die Anmeldung bestätigt der Erziehungsberechtigte:",
   "commitments_item1": "Verpflichtung zu Schulregeln und Anweisungen",
   "commitments_item2": "Zahlung von Gebühren und Buchkosten wie angekündigt",
   "commitments_item3": "Akzeptanz von Entscheidungen der Schulleitung",
   "commitments_item4": "Verantwortung für Schäden durch den Schüler",
-  
+
   "photography_policy": "Fotografie-Richtlinie",
   "photography_desc": "Bitte wählen Sie eine der folgenden Optionen:",
   "photography_agree": "✅ Zustimmung zur Fotografie und Nutzung von Fotos in Bildungsaktivitäten",
   "photography_disagree": "❌ Keine Zustimmung zur Schülerfotografie",
-  
+
   "contact_complaints": "Kontakt und Beschwerden",
   "contact_school_management": "Schulleitung kontaktieren",
   "school_contact_desc": "Für Vorschläge, Anfragen oder Kommentare:",
   "school_email": "E-Mail: info@jusour.de",
   "school_phone": "Telefon/WhatsApp: +49 155 663 272 96",
   "school_written": "Schriftliche Notizen können an jedes Vorstandsmitglied gesendet werden",
-  
+
   "contact_association": "Verein kontaktieren",
   "association_contact_desc": "Für vereinsbezogene Angelegenheiten:",
   "association_email": "E-Mail: info@jusour.de",
   "association_phone": "Telefon: +49 179 3562074",
-  "association_address_value": "Schandauer Straße 64, 01277 Dresden",
-  
+  "association_address_value": "Adresse: Schandauer Straße 64, 01277 Dresden",
+
   "general_provisions": "Allgemeine Bestimmungen",
   "acceptance_terms": "Annahme der Bedingungen",
   "acceptance_desc": "Durch die Nutzung dieser Website und Einreichung der Mitgliedschaftsanfrage stimmen Sie zu:",
   "acceptance_item1": "Diese Nutzungsbedingungen und Datenschutzrichtlinie",
   "acceptance_item2": "Der Vereinssatzung",
   "acceptance_item3": "Den Anweisungen der arabischen Schule",
-  
+
   "modifications": "Änderungen",
   "modifications_desc": "Der Verein behält sich das Recht vor, diese Richtlinien und Bedingungen jederzeit zu ändern. Mitglieder werden über Änderungen per E-Mail oder Website benachrichtigt.",
-  
+
   "applicable_law": "Anwendbares Recht",
   "applicable_law_desc": "Diese Vereinbarung unterliegt deutschem Recht. Streitigkeiten aus dieser Vereinbarung werden vor Gerichten in Dresden, Deutschland, geklärt.",
-  
+
   "mailing_instructions": "Versandanleitung:",
   "step1": "Formular herunterladen und drucken",
   "step2": "Manuell ausfüllen und unterschreiben",
   "step3": "Per Post senden an:",
   "association_info_full": "Name: Jusour Kultur- und Sprachzentrum e.V.",
-"association_address_full": "Adresse: Dresden, Deutschland", 
-"founding_year_full": "Gründungsjahr: 2024",
-"purpose_full": "Zweck: Eingetragener gemeinnütziger Verein"
+  "association_address_full": "Adresse: Dresden, Deutschland",
+  "founding_year_full": "Gründungsjahr: 2024",
+  "purpose_full": "Zweck: Eingetragener gemeinnütziger Verein",
+
+  "err_name_required": "Vollständiger Name ist erforderlich.",
+  "err_name_short": "Name ist zu kurz (mindestens 5 Zeichen).",
+  "err_name_space": "Bitte Vor- und Nachname eingeben.",
+  "err_name_chars": "Name darf nur Buchstaben enthalten.",
+  "err_date_required": "Geburtsdatum ist erforderlich.",
+  "err_date_invalid": "Ungültiges Geburtsdatum.",
+  "err_age_min": "Sie müssen mindestens 18 Jahre alt sein.",
+  "err_address_required": "Adresse ist erforderlich.",
+  "err_address_short": "Bitte vollständige Adresse eingeben.",
+  "err_email_required": "E-Mail ist erforderlich.",
+  "err_email_invalid": "Ungültiges E-Mail-Format.",
+  "err_email_blocked": "Bitte eine echte E-Mail-Adresse verwenden.",
+  "err_phone_required": "Telefonnummer ist erforderlich.",
+  "err_phone_invalid": "Ungültige Telefonnummer.",
+  "err_holder_required": "Name des Kontoinhabers ist erforderlich.",
+  "err_holder_invalid": "Name darf nur Buchstaben enthalten.",
+  "err_iban_required": "IBAN ist erforderlich.",
+  "err_iban_invalid": "Ungültige IBAN. Beispiel: DE89370400440532013000",
+  "err_iban_length": "Ungültige IBAN-Länge.",
+  "err_bic_invalid": "Ungültiger BIC-Code (8 oder 11 Zeichen).",
+  "err_form_fix": "Bitte korrigieren Sie die Fehler vor dem Absenden.",
+  "err_server": "Serverfehler aufgetreten. Bitte kontaktieren Sie uns unter info@jusour.de",
+  "err_connection": "Verbindung fehlgeschlagen. Bitte Internetverbindung prüfen und erneut versuchen.",
+  "err_unexpected": "Unerwarteter Fehler. Bitte kontaktieren Sie uns unter info@jusour.de",
+  "err_fix_list": "Bitte korrigieren Sie die folgenden Fehler:",
+  "contact_form_required": "Bitte alle Pflichtfelder korrekt ausfüllen.",
+  "contact_form_sending": "Wird gesendet...",
+  "contact_form_success": "Ihre Nachricht wurde erfolgreich gesendet! Wir antworten so schnell wie möglich.",
+  "contact_form_error": "Beim Senden ist ein Fehler aufgetreten. Bitte erneut versuchen."
 }

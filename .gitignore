@@ -1,0 +1,37 @@
+# مجلدات النظام
+.DS_Store
+Thumbs.db
+
+# ملفات المستخدمين
+uploads/membership/*
+!uploads/membership/.htaccess
+
+# ملفات PHP logs
+*.log
+error_log
+
+# ملفات IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ملفات مؤقتة
+*.tmp
+*.temp
+
+# ملفات敏感
+.env
+config.php
+
+# مجلدات النسخ الاحتياطي
+backup/
+*.zip
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

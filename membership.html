@@ -317,7 +317,7 @@
                                 <label class="checkbox-label">
                                     <input type="checkbox" name="accept_privacy" id="accept_privacy" required>
                                     <span class="checkmark"></span>
-                                    <span data-translate="accept_privacy">أوافق على <a href="privacy-policy.html" target="_blank">سياسة الخصوصية وشروط الاستخدام</a></span>
+                                    <span data-translate="accept_privacy">أوافق على</span> <a href="privacy-policy.html" target="_blank" data-translate="privacy_policy">سياسة الخصوصية وشروط الاستخدام</a>
                                 </label>
                             </div>
                         </div>
@@ -364,8 +364,8 @@
             <h3 data-translate="need_help">بحاجة إلى مساعدة؟</h3>
             <p data-translate="contact_help">لا تتردد في التواصل معنا لأي استفسار</p>
             <div class="contact-methods">
-                <a href="mailto:info@jusoor.de" class="contact-link">
-                    <i class="fas fa-envelope"></i> info@jusoor.de
+                <a href="mailto:info@jusour.de" class="contact-link">
+                    <i class="fas fa-envelope"></i> info@jusour.de
                 </a>
                 <a href="tel:+491793562074" class="contact-link">
                     <i class="fas fa-phone"></i> +49 179 3562074
@@ -408,8 +408,7 @@
 
     <script src="js/language-manager.js"></script>
     <script src="js/signature-pad.js"></script>
-    <script src="js/membership-form.js"></script>
-    <!-- Google reCAPTCHA v3 — replace 6LfQmAktAAAAANjD8wzJYsMAIE4PI8tZiSji5loN with your actual key -->
+    <!-- Google reCAPTCHA v3 -->
     <script src="https://www.google.com/recaptcha/api.js?render=6LfQmAktAAAAANjD8wzJYsMAIE4PI8tZiSji5loN"></script>
 
     <script>
@@ -425,6 +424,13 @@
         sessionStorage.setItem('csrf_token', token);
     })();
 
+    // Helper: get translated string
+    function t(key, fallback) {
+        return (typeof languageManager !== 'undefined' && languageManager.translations && languageManager.translations[key])
+            ? languageManager.translations[key]
+            : (fallback || key);
+    }
+
     // ── Disposable email domains to block on the client side
     const BLOCKED_DOMAINS = [
         'mailnull.com','guerrillamail.com','tempmail.com','throwam.com',
@@ -436,55 +442,55 @@
     // ── Validation rules per field
     const validators = {
         full_name(v) {
-            if (!v) return 'الاسم الكامل مطلوب.';
-            if (v.length < 5) return 'الاسم قصير جداً (5 أحرف على الأقل).';
-            if (v.length > 80) return 'الاسم طويل جداً.';
-            if (!v.includes(' ')) return 'يرجى إدخال الاسم واللقب.';
-            if (!/^[\u0600-\u06FFA-Za-z\s\-'\.]+$/.test(v)) return 'الاسم يجب أن يحتوي على حروف فقط.';
+            if (!v) return t('err_name_required', 'الاسم الكامل مطلوب.');
+            if (v.length < 5) return t('err_name_short', 'الاسم قصير جداً (5 أحرف على الأقل).');
+            if (v.length > 80) return t('err_name_short', 'الاسم طويل جداً.');
+            if (!v.includes(' ')) return t('err_name_space', 'يرجى إدخال الاسم واللقب.');
+            if (!/^[\u0600-\u06FFA-Za-z\s\-'\.]+$/.test(v)) return t('err_name_chars', 'الاسم يجب أن يحتوي على حروف فقط.');
             return null;
         },
         birth_date(v) {
-            if (!v) return 'تاريخ الميلاد مطلوب.';
+            if (!v) return t('err_date_required', 'تاريخ الميلاد مطلوب.');
             const d = new Date(v);
             const now = new Date();
             const age = (now - d) / (365.25 * 24 * 3600 * 1000);
-            if (isNaN(d.getTime())) return 'تاريخ الميلاد غير صحيح.';
-            if (age < 18) return 'يجب أن يكون عمرك 18 سنة على الأقل.';
-            if (age > 100) return 'تاريخ الميلاد غير صحيح.';
+            if (isNaN(d.getTime())) return t('err_date_invalid', 'تاريخ الميلاد غير صحيح.');
+            if (age < 18) return t('err_age_min', 'يجب أن يكون عمرك 18 سنة على الأقل.');
+            if (age > 100) return t('err_date_invalid', 'تاريخ الميلاد غير صحيح.');
             return null;
         },
         address(v) {
-            if (!v) return 'العنوان مطلوب.';
-            if (v.length < 10) return 'يرجى إدخال العنوان الكامل.';
+            if (!v) return t('err_address_required', 'العنوان مطلوب.');
+            if (v.length < 10) return t('err_address_short', 'يرجى إدخال العنوان الكامل.');
             return null;
         },
         email(v) {
-            if (!v) return 'البريد الإلكتروني مطلوب.';
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'صيغة البريد الإلكتروني غير صحيحة.';
+            if (!v) return t('err_email_required', 'البريد الإلكتروني مطلوب.');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return t('err_email_invalid', 'صيغة البريد الإلكتروني غير صحيحة.');
             const domain = v.split('@')[1].toLowerCase();
-            if (BLOCKED_DOMAINS.includes(domain)) return 'يرجى استخدام بريد إلكتروني حقيقي.';
+            if (BLOCKED_DOMAINS.includes(domain)) return t('err_email_blocked', 'يرجى استخدام بريد إلكتروني حقيقي.');
             return null;
         },
         phone(v) {
-            if (!v) return 'رقم الهاتف مطلوب.';
-            if (!/^[\+\d\s\-\(\)]{7,20}$/.test(v)) return 'رقم الهاتف غير صحيح.';
+            if (!v) return t('err_phone_required', 'رقم الهاتف مطلوب.');
+            if (!/^[\+\d\s\-\(\)]{7,20}$/.test(v)) return t('err_phone_invalid', 'رقم الهاتف غير صحيح.');
             return null;
         },
         account_holder(v) {
-            if (!v) return 'اسم صاحب الحساب مطلوب.';
-            if (!/^[\u0600-\u06FFA-Za-z\s\-'\.]{3,80}$/.test(v)) return 'الاسم يجب أن يحتوي على حروف فقط.';
+            if (!v) return t('err_holder_required', 'اسم صاحب الحساب مطلوب.');
+            if (!/^[\u0600-\u06FFA-Za-z\s\-'\.]{3,80}$/.test(v)) return t('err_name_chars', 'الاسم يجب أن يحتوي على حروف فقط.');
             return null;
         },
         iban(v) {
             const clean = v.replace(/\s/g, '').toUpperCase();
-            if (!clean) return 'رقم IBAN مطلوب.';
-            if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$/.test(clean)) return 'رقم IBAN غير صحيح. مثال: DE89370400440532013000';
-            if (clean.length < 15 || clean.length > 34) return 'طول رقم IBAN غير صحيح.';
+            if (!clean) return t('err_iban_required', 'رقم IBAN مطلوب.');
+            if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$/.test(clean)) return t('err_iban_invalid', 'رقم IBAN غير صحيح. مثال: DE89370400440532013000');
+            if (clean.length < 15 || clean.length > 34) return t('err_iban_length', 'طول رقم IBAN غير صحيح.');
             return null;
         },
         bic(v) {
             if (!v) return null; // optional
-            if (!/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/i.test(v)) return 'رمز BIC غير صحيح (8 أو 11 حرفاً).';
+            if (!/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/i.test(v)) return t('err_bic_invalid', 'رمز BIC غير صحيح (8 أو 11 حرفاً).');
             return null;
         }
     };
@@ -551,7 +557,7 @@
         });
 
         if (hasError) {
-            showAlert('error', '<strong>يرجى تصحيح الأخطاء المذكورة أدناه قبل الإرسال.</strong>');
+            showAlert('error', '<strong>' + t('err_form_fix', 'يرجى تصحيح الأخطاء المذكورة أدناه قبل الإرسال.') + '</strong>');
             return;
         }
 
@@ -594,7 +600,7 @@
                 data = await res.json();
             } catch(e) {
                 // Non-JSON response (e.g. PHP fatal error page)
-                showAlert('error', 'حدث خطأ في الخادم. يرجى التواصل معنا على info@jusoor.de');
+                showAlert('error', t('err_server', 'حدث خطأ في الخادم. يرجى التواصل معنا على info@jusour.de'));
                 return;
             }
 
@@ -606,10 +612,10 @@
                 const list = data.errors.map(e => `<li>${e}</li>`).join('');
                 showAlert('error', `<strong>يرجى تصحيح الأخطاء التالية:</strong><ul>${list}</ul>`);
             } else {
-                showAlert('error', data.error || 'حدث خطأ غير متوقع. يرجى التواصل معنا على info@jusoor.de');
+                showAlert('error', data.error || t('err_unexpected', 'حدث خطأ غير متوقع. يرجى التواصل معنا على info@jusour.de'));
             }
         } catch (err) {
-            showAlert('error', 'تعذّر الاتصال بالخادم. يرجى التحقق من اتصالك بالإنترنت والمحاولة مجدداً.');
+            showAlert('error', t('err_connection', 'تعذّر الاتصال بالخادم. يرجى التحقق من اتصالك بالإنترنت والمحاولة مجدداً.'));
         } finally {
             btn.classList.remove('btn-loading');
             btn.disabled = false;

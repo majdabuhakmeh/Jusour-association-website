@@ -181,14 +181,14 @@ function checkRecaptcha($token, $ip, $secret, $min_score) {
         $resp = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $ctx);
         if ($resp) $result = json_decode($resp, true);
     } else {
-        return true; // can't verify, allow through
+        return false; // fail closed — neither curl nor allow_url_fopen available
     }
     if (!$result || !isset($result['success'])) return false;
     return $result['success'] === true && isset($result['score']) && floatval($result['score']) >= $min_score;
 }
 
 $token = isset($_POST['recaptcha_token']) ? trim($_POST['recaptcha_token']) : '';
-if (!empty($token) && !checkRecaptcha($token, $ip, $RECAP_KEY, $RECAP_MIN)) {
+if (!checkRecaptcha($token, $ip, $RECAP_KEY, $RECAP_MIN)) {
     http_response_code(403);
     echo json_encode(array('error' => $m['recap_fail']));
     exit;
@@ -333,7 +333,7 @@ if (!$sent) {
 
 // LOG
 $log = sys_get_temp_dir() . '/jusoor_log.txt';
-file_put_contents($log, '[' . $timestamp . '] lang=' . $lang . ' IP=' . $ip . ' Name=' . $full_name . ' Email=' . $email . "\n", FILE_APPEND | LOCK_EX);
+file_put_contents($log, '[' . $timestamp . '] lang=' . $lang . ' IP=' . md5($ip) . "\n", FILE_APPEND | LOCK_EX);
 
 // SUCCESS
 echo json_encode(array('success' => true, 'message' => $m['success']));

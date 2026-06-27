@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-translate="school">المدرسة العربية - جمعية جسور</title>
-<link rel="stylesheet" href="https://jusour.de/css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
@@ -106,6 +106,7 @@
         <input type="hidden" name="_next" value="https://jusour.de/thank-you.html">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_language" id="formLanguageSchool" value="ar">
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
         
         <div class="form-row">
           <div class="form-group">
@@ -200,7 +201,7 @@
       <div class="footer-section">
         <h3 data-translate="contact_info_footer">معلومات التواصل</h3>
         <p><span data-translate="address">العنوان</span>: <span data-translate="address_value">Schandauer Straße 64, 01277 Dresden</span></p>
-        <p><span data-translate="phone">الهاتف</span>: <span data-translate="phone_value">+49 123 456 789</span></p>
+        <p><span data-translate="phone">الهاتف</span>: <span data-translate="phone_value">+49 179 3562074</span></p>
         <p><span data-translate="email">البريد الإلكتروني</span>: <span data-translate="email_value">info@jusour.de</span></p>
         
           <div class="social-icons">
@@ -221,5 +222,23 @@
 
   <script src="js/language-manager.js"></script>
   <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const langField = document.getElementById('formLanguageSchool');
+      if (langField && typeof languageManager !== 'undefined') {
+        langField.value = languageManager.currentLang || 'de';
+      }
+
+      const form = document.getElementById('registrationForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          const honeypot = form.querySelector('input[name="website"]');
+          if (honeypot && honeypot.value !== '') {
+            e.preventDefault();
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>

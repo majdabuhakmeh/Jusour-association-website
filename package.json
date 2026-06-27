@@ -1,0 +1,22 @@
+{
+  "name": "jousour-website",
+  "version": "1.0.0",
+  "description": "A comprehensive website for the Jusoor Association for Culture and the Language Center in Dresden, Germany.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/majdabuhakmeh/jusour-association-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/majdabuhakmeh/jusour-association-website/issues"
+  },
+  "homepage": "https://github.com/majdabuhakmeh/jusour-association-website#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.0.1"
+  }
+}

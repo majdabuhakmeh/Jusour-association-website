@@ -7,7 +7,7 @@
   "contact": "Contact Us",
   "welcome_message": "Welcome to Jusour Association",
   "about_title": "About the Association",
-  "about_text": "Our association is an independent Arab-Islamic institution .",
+  "about_text": "Our association is an independent Arab-Islamic institution.",
   "about_text2": "We seek to build a bridge for communication between cultures, spread values of coexistence and mutual respect, while preserving the cultural and religious identity of our children.",
   "goals_title": "Association Goals:",
   "goal1": "Providing social and guidance support to Arab and Muslim families.",
@@ -33,7 +33,7 @@
   "phone": "Phone",
   "phone_value": "+49 179 3562074",
   "email": "Email",
-  "email_value": "info@jusour.org",
+  "email_value": "info@jusour.de",
   "hours": "Working Hours",
   "hours_value1": "Sunday: 10:00 AM - 1:30 PM",
   "hours_value2": "Friday: Closed",
@@ -52,7 +52,7 @@
   "message": "Message",
   "send_button": "Send Message",
   "school_title": "Arabic School",
-  "school_text": "We provide distinguished education in Arabic language and Islamic upbringing.",
+  "school_text": "We provide distinguished education in Arabic language and Islamic upbringing for children of the Arab community in Germany.",
   "gallery_title": "Students Photo Gallery",
   "gallery1_desc": "Educational activity in class",
   "gallery2_desc": "Our students in Arabic class",
@@ -92,7 +92,7 @@
   "bank_title": "Bank Transfers and Subscription Fees",
   "bank_info": "Bank Account Information",
   "bank_name": "Bank Name: Ostsächsische Spk Dresden",
-  "bank_recipient": "Beneficiary:  Jusour Kultur und Sprachzentrum e.V",
+  "bank_recipient": "Beneficiary: Jusour Kultur und Sprachzentrum e.V",
   "bank_iban": "IBAN: DE68 8505 0300 0221 3126 25",
   "bank_bic": "BIC: OSDDDE81XXX",
   "fees_title": "Monthly Subscription Fees",
@@ -128,6 +128,7 @@
   "agreements": "Agreements",
   "accept_statute": "I confirm that I have read and agree to the association's statute and internal regulations",
   "accept_sepa": "I authorize Jusour Association to collect membership fees via SEPA Direct Debit",
+  "accept_privacy": "I agree to the",
   "payment_frequency": "Payment Frequency:",
   "monthly": "Monthly (15€)",
   "yearly": "Yearly (180€)",
@@ -140,17 +141,32 @@
   "need_help": "Need Help?",
   "contact_help": "Don't hesitate to contact us for any inquiries",
   "download_form": "Download Form",
-  
+  "start_application": "Start Application",
+  "feature1": "Instant Submission",
+  "feature2": "Digital Signature",
+  "feature3": "Email Confirmation",
+  "sepa_notice": "Bank data is used only for membership fee collection",
+  "enter_full_name": "Enter your full name",
+  "enter_address": "Enter your full address",
+  "enter_email": "Enter your email address",
+  "enter_phone": "Enter your phone number",
+  "enter_account_holder": "Account holder name",
+  "signature_instruction": "Sign in the box below using mouse or touch",
+  "signature_help": "Drag the mouse cursor in the box below to create your signature",
+  "no_signature": "Not signed yet",
+  "form_description": "Fill all fields below to complete the membership application",
+  "submit_note": "A confirmation will be sent to your email upon submission",
+
   "privacy_policy": "Privacy Policy",
   "privacy_title": "Privacy Policy and Terms of Use",
   "privacy_last_updated": "Last updated: December 2024",
-  
+
   "association_info": "Association Information",
   "association_name": "Name:",
-  "association_headquarters": "Headquarters:",
+  "association_address": "Address: Schandauer Straße 64, 01277 Dresden",
   "founding_year": "Year of Establishment:",
   "purpose": "Purpose:",
-  
+
   "privacy_policy_title": "Privacy Policy",
   "data_collection": "1. Data We Collect",
   "data_collection_desc": "When submitting a membership application, we collect the following information:",
@@ -158,41 +174,41 @@
   "data_item2": "Contact information (email, phone number)",
   "data_item3": "Bank data (IBAN, BIC) for membership fee deduction only",
   "data_item4": "Electronic signature",
-  
+
   "data_usage": "2. How We Use Data",
   "data_usage_desc": "We use your data exclusively for the following purposes:",
   "usage_item1": "Processing membership applications for the association",
   "usage_item2": "Managing membership and subscription fees",
   "usage_item3": "Sending important updates and events",
   "usage_item4": "Complying with legal requirements in Germany",
-  
+
   "data_protection": "3. Data Protection",
   "data_protection_desc": "We protect your data according to the highest standards:",
   "protection_item1": "Secure storage on servers in Germany",
   "protection_item2": "Limited access to sensitive information",
   "protection_item3": "Full compliance with GDPR (General Data Protection Regulation)",
   "protection_item4": "Encryption for sensitive data",
-  
+
   "membership_terms": "Membership Terms",
   "acceptance_conditions": "1. Acceptance Conditions",
   "condition1": "Member must be 18 years or older",
   "condition2": "Submit a written membership application to the board",
   "condition3": "Agree to the statute and internal regulations",
   "condition4": "Accept the board's decision regarding the application",
-  
+
   "membership_termination": "2. Membership Termination",
   "termination_desc": "Membership ends in the following cases:",
   "termination1": "Written resignation with 4 weeks notice before quarter end",
   "termination2": "Death",
   "termination3": "Expulsion by decision of the general assembly",
   "termination4": "Removal from member list due to non-payment of fees",
-  
+
   "fees_payments": "3. Fees and Payments",
   "fee1": "Monthly membership fee: 15 euros",
   "fee2": "Payment via SEPA Direct Debit",
   "fee3": "In case of late payment, 3 warnings are sent",
   "fee4": "After 6 months of non-payment, member is removed from the list",
-  
+
   "school_instructions": "Arabic School Instructions",
   "school_hours": "1. School Hours and Commitment",
   "school_hours_desc": "School schedule and attendance requirements:",
@@ -200,58 +216,88 @@
   "school_item2": "Regular attendance and punctuality are required",
   "school_item3": "Parent responsibility for student drop-off and pick-up",
   "school_item4": "School not responsible for students leaving alone after classes",
-  
+
   "registration_fees": "2. Registration and Fees",
   "registration_desc": "Registration and fee policies:",
   "registration_item1": "School registration requires association membership",
   "registration_item2": "Fees are due regardless of student attendance",
   "registration_item3": "Exception only for relocation to another city (with proof)",
   "registration_item4": "Registration means full commitment to the academic year",
-  
+
   "commitments_responsibilities": "3. Commitments and Responsibilities",
   "commitments_desc": "By registering, parent/guardian acknowledges:",
   "commitments_item1": "Commitment to school rules and instructions",
   "commitments_item2": "Payment of fees and book costs as announced",
   "commitments_item3": "Acceptance of school management decisions",
   "commitments_item4": "Responsibility for any damages caused by student",
-  
+
   "photography_policy": "4. Photography Policy",
   "photography_desc": "Please choose one of the following options:",
   "photography_agree": "✅ Agree to photography and use of photos in educational activities",
   "photography_disagree": "❌ Do not agree to student photography",
-  
+
   "contact_complaints": "Contact and Complaints",
   "contact_school_management": "Contact School Management",
   "school_contact_desc": "For suggestions, inquiries, or comments:",
   "school_email": "Email: info@jusour.de",
   "school_phone": "Phone/WhatsApp: +49 155 663 272 96",
   "school_written": "Written notes can be sent to any management member",
-  
+
   "contact_association": "Contact the Association",
   "association_contact_desc": "For association-related matters:",
   "association_email": "Email: info@jusour.de",
   "association_phone": "Phone: +49 179 3562074",
-  "association_address": "Address: Schandauer Straße 64, 01277 Dresden",
-  
+  "association_address_value": "Address: Schandauer Straße 64, 01277 Dresden",
+
   "general_provisions": "General Provisions",
   "acceptance_terms": "1. Acceptance of Terms",
   "acceptance_desc": "By using this website and submitting membership application, you agree to:",
   "acceptance_item1": "These terms of use and privacy policy",
   "acceptance_item2": "The association's statute",
   "acceptance_item3": "Arabic school instructions",
-  
+
   "modifications": "2. Modifications",
   "modifications_desc": "The association reserves the right to modify these policies and terms at any time. Members will be notified of any changes via email or website.",
-  
+
   "applicable_law": "3. Applicable Law",
   "applicable_law_desc": "This agreement and its terms are governed by German laws. Any disputes arising from this agreement shall be resolved in Dresden, Germany courts.",
-  
+
   "mailing_instructions": "Mailing Instructions:",
   "step1": "Download and print the form",
   "step2": "Fill it out manually and sign it",
   "step3": "Send it by mail to:",
-  "association_info_full": "Name: Jusour Cultural and Language Center e.V.",
-"association_address_full": "Headquarters: Dresden, Germany",
-"founding_year_full": "Year of Establishment: 2024", 
-"purpose_full": "Purpose: Registered non-profit association"
+  "association_info_full": "Name: Jusour Kultur- und Sprachzentrum e.V.",
+  "association_address_full": "Headquarters: Dresden, Germany",
+  "founding_year_full": "Year of Establishment: 2024",
+  "purpose_full": "Purpose: Registered non-profit association",
+
+  "err_name_required": "Full name is required.",
+  "err_name_short": "Name is too short (at least 5 characters).",
+  "err_name_space": "Please enter first and last name.",
+  "err_name_chars": "Name must contain letters only.",
+  "err_date_required": "Date of birth is required.",
+  "err_date_invalid": "Invalid date of birth.",
+  "err_age_min": "You must be at least 18 years old.",
+  "err_address_required": "Address is required.",
+  "err_address_short": "Please enter your full address.",
+  "err_email_required": "Email is required.",
+  "err_email_invalid": "Invalid email format.",
+  "err_email_blocked": "Please use a real email address.",
+  "err_phone_required": "Phone number is required.",
+  "err_phone_invalid": "Invalid phone number.",
+  "err_holder_required": "Account holder name is required.",
+  "err_holder_invalid": "Name must contain letters only.",
+  "err_iban_required": "IBAN is required.",
+  "err_iban_invalid": "Invalid IBAN. Example: DE89370400440532013000",
+  "err_iban_length": "Invalid IBAN length.",
+  "err_bic_invalid": "Invalid BIC code (8 or 11 characters).",
+  "err_form_fix": "Please fix the errors below before submitting.",
+  "err_server": "A server error occurred. Please contact us at info@jusour.de",
+  "err_connection": "Unable to connect. Please check your internet connection and try again.",
+  "err_unexpected": "An unexpected error occurred. Please contact us at info@jusour.de",
+  "err_fix_list": "Please fix the following errors:",
+  "contact_form_required": "Please fill all required fields correctly.",
+  "contact_form_sending": "Sending...",
+  "contact_form_success": "Your message was sent successfully! We will reply as soon as possible.",
+  "contact_form_error": "An error occurred while sending. Please try again."
 }
